@@ -166,7 +166,7 @@ const handleSelected = (rowData: any) => {
   <div class="grid grid-cols-12 gap-2 lg:gap-4 bg-gray-100">
     <h1 class="col-span-12 text-3xl font-bold">資産</h1>
     <MonthlyBarChart class="h-60 md:h-70 col-span-12" :chartData="chartData" />
-    <div class="col-span-12">
+    <div class="col-span-12 flex gap-1.5">
       <button
         class="bg-pink-500 text-white px-4 py-2 rounded hover:bg-pink-600"
         v-on:click="clickOpenRegisterModal"

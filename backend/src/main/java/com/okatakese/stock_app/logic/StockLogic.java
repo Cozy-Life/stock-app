@@ -21,15 +21,12 @@ public class StockLogic {
             String tickerUrl = "https://finance.yahoo.co.jp/quote/" + ticker;
             Document tickerDoc = Jsoup.connect(tickerUrl).get();
 
-            Elements companyNameElement = tickerDoc.select("h2.PriceBoardMain__name__6uDh");
-            Elements tickerElement =
-                    tickerDoc.select("div#industry span.PriceBoardMain__code__2wso");
-            Elements sectorElement =
-                    tickerDoc.select("div#industry a.PriceBoardMain__industryName__1uny");
+            Elements companyNameElement = tickerDoc.select("h2.PriceBoard__name__166W");
+            Elements tickerElement = tickerDoc.select("div#industry span");
+            Elements sectorElement = tickerDoc.select("div#industry a");
             Elements priceElement = tickerDoc
-                    .select("div.PriceBoardMain__headerPrice__gbs7 span.StyledNumber__value__3rXW");
-            Elements transactionElement =
-                    tickerDoc.select("span.StyledNumber__value__3rXW.DataListItem__value__11kV");
+                    .select("div.PriceBoard__priceBlock__1PmX span.StyledNumber__value__3rXW");
+            Elements transactionElement = tickerDoc.select("span.DataListItem__value__11kV");
 
             TickerDataModel tickerData = new TickerDataModel();
             tickerData.setCompanyName(companyNameElement.text());
